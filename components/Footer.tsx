@@ -57,6 +57,7 @@ export default function Footer() {
         y: 30,
         duration: 0.7,
         ease: "power3.out",
+        clearProps: "all",
       });
     }, footerRef);
 
@@ -70,7 +71,7 @@ export default function Footer() {
   };
 
   return (
-    <footer ref={footerRef} className="relative border-t border-white/[0.06]">
+    <footer ref={footerRef} className="relative border-t bg-white dark:bg-black border-slate-200 dark:border-white/[0.06]">
       {/* Top divider glow */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-48 h-px bg-gradient-to-r from-transparent via-blue-500/50 to-transparent" />
 
@@ -82,12 +83,12 @@ export default function Footer() {
               <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-blue-500 to-blue-600 flex items-center justify-center">
                 <Code2 className="w-4 h-4 text-white" />
               </div>
-              <span className="text-base font-bold">
-                <span className="text-white">shuhrat</span>
+              <span className="text-base font-bold text-slate-900 dark:text-white">
+                <span>shuhrat</span>
                 <span className="gradient-text">.dev</span>
               </span>
             </div>
-            <p className="text-gray-500 text-sm leading-relaxed max-w-xs mb-5">
+            <p className="text-gray-500 dark:text-gray-400 text-sm leading-relaxed max-w-xs mb-5">
               Fullstack developer building modern, performant, and beautiful web
               applications. Open for new opportunities.
             </p>
@@ -100,7 +101,7 @@ export default function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={social.label}
-                  className={`w-9 h-9 rounded-lg glass-card flex items-center justify-center text-gray-500 ${social.color} transition-all duration-200 hover:border-white/20 hover:scale-110`}
+                  className={`w-9 h-9 rounded-lg glass-card flex items-center justify-center bg-white/70 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-gray-500 dark:text-gray-400 ${social.color} transition-all duration-200 hover:border-blue-500/20 hover:scale-110`}
                 >
                   <social.icon className="w-4 h-4" />
                 </a>
@@ -110,7 +111,7 @@ export default function Footer() {
 
           {/* Navigation */}
           <nav aria-label="Footer navigation">
-            <h3 className="text-xs font-bold text-gray-400 tracking-widest uppercase mb-4">
+            <h3 className="text-xs font-bold text-gray-500 dark:text-gray-400 tracking-widest uppercase mb-4">
               Navigation
             </h3>
             <ul className="space-y-2.5" role="list">
@@ -118,7 +119,7 @@ export default function Footer() {
                 <li key={link.href}>
                   <button
                     onClick={() => handleNav(link.href)}
-                    className="text-sm text-gray-500 hover:text-white transition-colors duration-200 text-left"
+                    className="text-sm text-gray-500 dark:text-gray-400 hover:text-slate-900 dark:hover:text-white transition-colors duration-200 text-left"
                   >
                     {link.label}
                   </button>
@@ -129,14 +130,14 @@ export default function Footer() {
 
           {/* Contact */}
           <div>
-            <h3 className="text-xs font-bold text-gray-400 tracking-widest uppercase mb-4">
+            <h3 className="text-xs font-bold text-gray-500 dark:text-gray-400 tracking-widest uppercase mb-4">
               Contact
             </h3>
             <ul className="space-y-2.5" role="list">
               <li>
                 <a
                   href="mailto:shuhrat@example.com"
-                  className="text-sm text-gray-500 hover:text-blue-400 transition-colors duration-200 block"
+                  className="text-sm text-gray-500 dark:text-gray-400 hover:text-blue-400 transition-colors duration-200 block"
                 >
                   shuhrat@example.com
                 </a>
@@ -144,12 +145,12 @@ export default function Footer() {
               <li>
                 <a
                   href="tel:+998901234567"
-                  className="text-sm text-gray-500 hover:text-blue-400 transition-colors duration-200 block"
+                  className="text-sm text-gray-500 dark:text-gray-400 hover:text-blue-400 transition-colors duration-200 block"
                 >
                   +998 90 123 45 67
                 </a>
               </li>
-              <li className="text-sm text-gray-500">Tashkent, Uzbekistan</li>
+              <li className="text-sm text-gray-500 dark:text-gray-400">Tashkent, Uzbekistan</li>
             </ul>
 
             <div className="mt-6">
@@ -164,11 +165,11 @@ export default function Footer() {
         </div>
 
         {/* Bottom bar */}
-        <div className="border-t border-white/[0.05] pt-6 flex flex-col sm:flex-row items-center justify-between gap-3">
-          <p className="text-gray-600 text-xs">
+        <div className="border-t border-slate-200 dark:border-white/[0.05] pt-6 flex flex-col sm:flex-row items-center justify-between gap-3">
+          <p className="text-gray-500 dark:text-gray-600 text-xs">
             © 2026 Shuhrat Yuldashev. All rights reserved.
           </p>
-          <p className="text-gray-600 text-xs">
+          <p className="text-gray-500 dark:text-gray-600 text-xs">
             Built with{" "}
             <span className="text-blue-500">Next.js</span> &{" "}
             <span className="text-blue-500">TailwindCSS</span>

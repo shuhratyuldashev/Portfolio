@@ -113,6 +113,7 @@ export default function Projects() {
         duration: 0.4,
         stagger: 0.08,
         ease: "power3.out",
+        clearProps: "all",
       });
     }, 10);
   };
@@ -128,6 +129,7 @@ export default function Projects() {
         y: 30,
         duration: 0.7,
         ease: "power3.out",
+        clearProps: "all",
       });
 
       gsap.from(".project-card", {
@@ -140,6 +142,7 @@ export default function Projects() {
         duration: 0.6,
         stagger: 0.1,
         ease: "power3.out",
+        clearProps: "all",
       });
     }, sectionRef);
 
@@ -150,23 +153,23 @@ export default function Projects() {
     <section
       id="projects"
       ref={sectionRef}
-      className="section-padding relative"
+      className="section-padding relative bg-white dark:bg-black"
       aria-labelledby="projects-heading-id"
     >
-      <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-white/[0.06] to-transparent" />
+      <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-slate-200 dark:via-white/[0.06] to-transparent" />
 
       <div className="container-custom">
         <div className="projects-heading text-center mb-10">
-          <p className="text-blue-400 text-xs font-bold tracking-widest uppercase mb-3">
+          <p className="text-blue-400 dark:text-blue-300 text-xs font-bold tracking-widest uppercase mb-3">
             My Work
           </p>
           <h2
             id="projects-heading-id"
-            className="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight mb-4"
+            className="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight mb-4 text-slate-900 dark:text-white"
           >
             Projects
           </h2>
-          <p className="text-gray-400 text-base max-w-xl mx-auto">
+          <p className="text-gray-500 dark:text-gray-400 text-base max-w-xl mx-auto">
             A selection of things I&apos;ve built. Each project is unique and
             solves a real problem.
           </p>
@@ -187,7 +190,7 @@ export default function Projects() {
               className={`px-5 py-2 rounded-full text-xs font-bold tracking-wide transition-all duration-200 ${
                 activeCategory === cat
                   ? "bg-gradient-to-r from-blue-500 to-blue-600 text-white shadow-lg shadow-blue-500/25"
-                  : "glass-card text-gray-400 hover:text-white"
+                  : "bg-white/70 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-slate-900 dark:text-gray-400 hover:text-slate-900 dark:hover:text-white"
               }`}
             >
               {cat}
@@ -203,7 +206,7 @@ export default function Projects() {
           {filtered.map((project) => (
             <article
               key={project.id}
-              className="project-card group glass-card rounded-2xl overflow-hidden border border-white/[0.06] hover:border-blue-500/25 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-blue-500/10"
+              className="project-card group glass-card rounded-2xl overflow-hidden bg-white/70 dark:bg-white/5 border border-slate-200 dark:border-white/[0.06] hover:border-blue-500/25 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-blue-500/10"
             >
               {/* Image */}
               <div className="relative h-44 overflow-hidden bg-gray-900">
@@ -238,13 +241,13 @@ export default function Projects() {
               {/* Content */}
               <div className="p-5">
                 <div className="flex items-start justify-between gap-3 mb-2">
-                  <h3 className="text-base font-bold group-hover:text-blue-300 transition-colors duration-200">
+                  <h3 className="text-base font-bold group-hover:text-blue-300 transition-colors duration-200 text-slate-900 dark:text-white">
                     {project.title}
                   </h3>
                   <ArrowUpRight className="w-4 h-4 text-gray-600 group-hover:text-blue-400 transition-colors duration-200 flex-shrink-0 mt-0.5" />
                 </div>
 
-                <p className="text-gray-500 text-xs leading-relaxed mb-4">
+                <p className="text-gray-500 dark:text-gray-400 text-xs leading-relaxed mb-4">
                   {project.description}
                 </p>
 
@@ -253,7 +256,7 @@ export default function Projects() {
                   {project.stack.map((tech) => (
                     <span
                       key={tech}
-                      className="px-2 py-0.5 rounded-md bg-white/5 border border-white/[0.07] text-gray-400 text-[10px] font-medium"
+                      className="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/[0.07] text-gray-500 dark:text-gray-400 text-[10px] font-medium"
                     >
                       {tech}
                     </span>

@@ -67,6 +67,7 @@ export default function Skills() {
       duration: 0.3,
       stagger: 0.04,
       ease: "back.out(1.5)",
+      clearProps: "all",
     });
   };
 
@@ -81,6 +82,7 @@ export default function Skills() {
         y: 30,
         duration: 0.7,
         ease: "power3.out",
+        clearProps: "all",
       });
 
       gsap.from(".filter-tabs", {
@@ -92,6 +94,7 @@ export default function Skills() {
         y: 20,
         duration: 0.5,
         ease: "power3.out",
+        clearProps: "all",
       });
 
       gsap.from(".skill-item", {
@@ -104,6 +107,7 @@ export default function Skills() {
         duration: 0.4,
         stagger: 0.05,
         ease: "back.out(1.7)",
+        clearProps: "all",
       });
     }, sectionRef);
 
@@ -114,23 +118,23 @@ export default function Skills() {
     <section
       id="skills"
       ref={sectionRef}
-      className="section-padding relative"
+      className="section-padding relative bg-white dark:bg-black"
       aria-labelledby="skills-heading-id"
     >
-      <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-white/[0.06] to-transparent" />
+      <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-slate-200 dark:via-white/[0.06] to-transparent" />
 
       <div className="container-custom">
         <div className="skills-heading text-center mb-10">
-          <p className="text-blue-400 text-xs font-bold tracking-widest uppercase mb-3">
+          <p className="text-blue-400 dark:text-blue-300 text-xs font-bold tracking-widest uppercase mb-3">
             Tech Stack
           </p>
           <h2
             id="skills-heading-id"
-            className="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight mb-4"
+            className="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight mb-4 text-slate-900 dark:text-white"
           >
             My Skills
           </h2>
-          <p className="text-gray-400 text-base max-w-xl mx-auto">
+          <p className="text-gray-500 dark:text-gray-400 text-base max-w-xl mx-auto">
             Technologies and tools I work with on a daily basis.
           </p>
         </div>
@@ -150,7 +154,7 @@ export default function Skills() {
               className={`px-5 py-2 rounded-full text-xs font-bold tracking-wide transition-all duration-200 ${
                 activeCategory === cat
                   ? "bg-gradient-to-r from-blue-500 to-blue-600 text-white shadow-lg shadow-blue-500/25"
-                  : "glass-card text-gray-400 hover:text-white hover:border-white/20"
+                  : "bg-white/70 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-slate-900 dark:text-gray-400 hover:text-slate-900 dark:hover:text-white"
               }`}
             >
               {cat}
@@ -168,39 +172,23 @@ export default function Skills() {
           {filtered.map((skill) => (
             <div
               key={skill.name}
-              className="skill-item group glass-card rounded-xl p-4 flex flex-col items-center gap-2 card-hover cursor-default border border-white/[0.06] hover:border-blue-500/30"
+              className="skill-item group glass-card rounded-xl p-4 flex flex-col items-center gap-2 card-hover cursor-default bg-white/70 dark:bg-white/5 border border-slate-200 dark:border-white/[0.06] hover:border-blue-500/30"
               title={`${skill.name} — ${LEVEL_LABELS[skill.level]}`}
             >
               <span className="text-2xl" aria-hidden="true">
                 {skill.emoji}
               </span>
-              <span className="text-xs font-semibold text-gray-300 text-center group-hover:text-white transition-colors duration-200">
+              <span className="text-xs font-semibold text-slate-900 dark:text-gray-300 text-center group-hover:text-slate-900 dark:group-hover:text-white transition-colors duration-200">
                 {skill.name}
               </span>
 
-              {/* Level indicator */}
-              <div
-                className="flex gap-0.5"
-                aria-label={`Level: ${LEVEL_LABELS[skill.level]}`}
-                role="img"
-              >
-                {[1, 2, 3, 4, 5].map((dot) => (
-                  <span
-                    key={dot}
-                    className={`w-1.5 h-1.5 rounded-full transition-colors duration-200 ${
-                      dot <= skill.level
-                        ? "bg-blue-500"
-                        : "bg-white/10"
-                    }`}
-                  />
-                ))}
-              </div>
+  
             </div>
           ))}
         </div>
 
         {/* Count */}
-        <p className="text-center text-xs text-gray-600 mt-8">
+        <p className="text-center text-xs text-gray-500 dark:text-gray-600 mt-8">
           {filtered.length} skill{filtered.length !== 1 ? "s" : ""} shown
           {activeCategory !== "All" && ` in ${activeCategory}`}
         </p>

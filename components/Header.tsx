@@ -3,6 +3,7 @@
 import { useState, useEffect, useRef } from "react";
 import { Menu, X, Code2 } from "lucide-react";
 import { gsap } from "gsap";
+import { ThemeToggle } from "./Theme-Toggle";
 
 const navLinks = [
   { label: "Home", href: "#home" },
@@ -49,6 +50,7 @@ export default function Header() {
         duration: 0.7,
         ease: "power3.out",
         delay: 0.2,
+        clearProps: "all",
       });
       gsap.from(".nav-item", {
         opacity: 0,
@@ -57,6 +59,7 @@ export default function Header() {
         stagger: 0.08,
         ease: "power3.out",
         delay: 0.4,
+        clearProps: "all",
       });
       gsap.from(".header-cta", {
         opacity: 0,
@@ -64,6 +67,7 @@ export default function Header() {
         duration: 0.7,
         ease: "power3.out",
         delay: 0.6,
+        clearProps: "all",
       });
     });
 
@@ -85,7 +89,7 @@ export default function Header() {
       ref={headerRef}
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
         scrolled
-          ? "py-3 bg-black/80 backdrop-blur-xl border-b border-white/[0.06]"
+          ? "py-3 bg-white/80 dark:bg-black/80 backdrop-blur-xl border-b border-slate-200 dark:border-white/[0.06]"
           : "py-5 bg-transparent"
       }`}
     >
@@ -98,8 +102,8 @@ export default function Header() {
           <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-blue-500 to-blue-600 flex items-center justify-center">
             <Code2 className="w-4 h-4 text-white" />
           </div>
-          <span className="text-base font-bold tracking-tight">
-            <span className="text-white">shuhrat</span>
+          <span className="text-base font-bold tracking-tight text-slate-900 dark:text-white">
+            <span>shuhrat</span>
             <span className="gradient-text">.dev</span>
           </span>
         </div>
@@ -116,8 +120,8 @@ export default function Header() {
                 onClick={() => handleNav(link.href)}
                 className={`nav-link px-3 py-2 rounded-lg text-sm font-medium transition-all duration-200 ${
                   activeSection === link.href.replace("#", "")
-                    ? "text-white bg-white/5"
-                    : "text-gray-400 hover:text-white hover:bg-white/5"
+                    ? "text-slate-900 dark:text-white bg-slate-200/50 dark:bg-white/5"
+                    : "text-gray-500 dark:text-gray-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/50 dark:hover:bg-white/5"
                 }`}
               >
                 {link.label}
@@ -127,7 +131,8 @@ export default function Header() {
         </ul>
 
         {/* CTA */}
-        <div className="hidden md:block header-cta">
+        <div className="hidden md:flex items-center gap-4 header-cta">
+          <ThemeToggle />
           <button
             onClick={() => handleNav("#contact")}
             className="btn-primary text-xs py-2.5 px-5"
@@ -137,19 +142,22 @@ export default function Header() {
         </div>
 
         {/* Mobile burger */}
-        <button
-          className="md:hidden w-9 h-9 flex items-center justify-center rounded-lg border border-white/10 text-gray-300 hover:text-white hover:border-white/20 transition-colors duration-200"
-          onClick={() => setMenuOpen(!menuOpen)}
-          aria-label={menuOpen ? "Close menu" : "Open menu"}
-          aria-expanded={menuOpen}
-        >
-          {menuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
-        </button>
+        <div className="flex items-center gap-2 md:hidden">
+          <ThemeToggle />
+          <button
+            className="w-9 h-9 flex items-center justify-center rounded-lg border border-slate-200 dark:border-white/10 text-gray-500 dark:text-gray-300 hover:text-slate-900 dark:hover:text-white hover:border-slate-300 dark:hover:border-white/20 transition-colors duration-200"
+            onClick={() => setMenuOpen(!menuOpen)}
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={menuOpen}
+          >
+            {menuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
+          </button>
+        </div>
       </nav>
 
       {/* Mobile Menu */}
       {menuOpen && (
-        <div className="md:hidden mobile-menu-enter border-t border-white/[0.06] bg-black/95 backdrop-blur-xl">
+        <div className="md:hidden mobile-menu-enter border-t border-slate-200 dark:border-white/[0.06] bg-white/95 dark:bg-black/95 backdrop-blur-xl">
           <nav className="container-custom py-4">
             <ul className="flex flex-col gap-1" role="list">
               {navLinks.map((link) => (
@@ -158,8 +166,8 @@ export default function Header() {
                     onClick={() => handleNav(link.href)}
                     className={`w-full text-left px-4 py-3 rounded-xl text-sm font-medium transition-colors duration-200 ${
                       activeSection === link.href.replace("#", "")
-                        ? "text-white bg-blue-500/10 text-blue-400"
-                        : "text-gray-400 hover:text-white hover:bg-white/5"
+                        ? "text-blue-500 bg-blue-500/10"
+                        : "text-gray-600 dark:text-gray-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/50 dark:hover:bg-white/5"
                     }`}
                   >
                     {link.label}

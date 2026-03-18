@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
-import { Outfit } from "next/font/google";
+import { Nunito } from "next/font/google";
 import "./globals.css";
+import { ThemeProvider } from "@/components/Theme-Provider";
 
-const outfit = Outfit({
+const nunito = Nunito({
   subsets: ["latin"],
-  variable: "--font-outfit",
+  variable: "--font-nunito",
   display: "swap",
 });
 
@@ -87,10 +88,17 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={outfit.variable}>
-      <body className="font-outfit bg-black text-white antialiased overflow-x-hidden">
-        {children}
-      </body>
+    <html lang="en" suppressHydrationWarning className={nunito.variable}>
+      <ThemeProvider
+        attribute="class"
+        themes={["light", "dark"]}
+        defaultTheme="dark"
+        enableSystem
+      >
+        <body className="font-outfit dark:bg-black dark:text-white antialiased overflow-x-hidden">
+          {children}
+        </body>
+      </ThemeProvider>
     </html>
   );
 }
