@@ -105,7 +105,7 @@ body {
 }
 
 .btn-secondary {
-  @apply inline-flex items-center gap-2 px-6 py-3 rounded-xl border border-white/10 text-white font-semibold text-sm transition-all duration-300 hover:bg-white/5 hover:border-blue-500/50 hover:scale-105 active:scale-95 glass-card;
+  @apply inline-flex items-center gap-2 px-6 py-3 rounded-xl border dark:border-white/10 dark:text-white text-gray-400 border-gray-400 font-semibold text-sm transition-all duration-300 hover:bg-white/5 hover:border-blue-500/50 hover:scale-105 active:scale-95 glass-card;
 }
 
 /* Underline animation */
@@ -148,7 +148,7 @@ body {
 
 /* Contact input */
 .form-input {
-  @apply w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-gray-500 focus:outline-none focus:border-blue-500/60 focus:bg-white transition-all duration-200 text-sm;
+  @apply w-full px-4 py-3 rounded-xl text-black dark:bg-white/5 border dark:border-white/10 dark:text-white placeholder-gray-500 focus:outline-none focus:border-blue-500/60 focus:bg-white transition-all duration-200 text-sm;
 }
 
 /* Animated border */

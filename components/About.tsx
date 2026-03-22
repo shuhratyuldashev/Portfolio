@@ -16,27 +16,27 @@ const TIMELINE = [
   },
   {
     year: "2024",
-    title: "Learned React & Next.js",
-    desc: "Dove deep into React ecosystem, TypeScript, and modern frontend tooling. Built first real components.",
+    title: "Learned Frontend",
+    desc: "Dove deep into React and Vue ecosystem, TypeScript, and modern frontend tooling. Built first real components.",
     color: "from-blue-400 to-blue-500",
   },
   {
     year: "2025",
-    title: "Built First Projects",
+    title: "Internship as Frontend Developer",
     desc: "Developed complete fullstack applications. Started exploring Node.js, Express, and databases.",
-    color: "from-blue-500 to-blue-700",
+    color: "from-blue-500 to-purple-500",
   },
   {
     year: "2025",
     title: "Backend & Databases",
-    desc: "Deep-dived into PostgreSQL, Supabase, REST APIs. Built scalable backend services.",
-    color: "from-blue-600 to-blue-800",
+    desc: "Deep-dived into PostgreSQL, Supabase, Django and Express REST APIs. Built scalable backend services.",
+    color: "from-purple-500 to-purple-800",
   },
   {
     year: "2026",
     title: "Real-World Products",
     desc: "Working on production-grade products. Focused on performance, scalability, and great UX.",
-    color: "from-blue-500 to-blue-600",
+    color: "from-purple-500 to-purple-600",
   },
 ];
 

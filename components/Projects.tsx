@@ -25,74 +25,63 @@ interface Project {
 const PROJECTS: Project[] = [
   {
     id: 1,
-    title: "E-Commerce Platform",
+    title: "Strawberry Tasks",
     description:
-      "A full-featured e-commerce app with cart, auth, payments, and admin dashboard built with Next.js and Supabase.",
-    image: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=600&q=80",
+      "A full-featured task management app",
+    image: "/strawberry-tasks.png",
     category: "Fullstack",
-    stack: ["Next.js", "TypeScript", "Supabase", "Tailwind"],
-    live: "#",
-    github: "#",
+    stack: ["Vue.js", "TypeScript", "Django", "Tailwind", "PostgreSQL"],
+    github: "https://github.com/shuhratyuldashev/Strawberry-Tasks-frontend",
     featured: true,
   },
   {
     id: 2,
-    title: "Task Management App",
+    title: "News Site",
     description:
-      "Kanban-style project management tool with real-time updates, team collaboration, and drag-and-drop.",
-    image: "https://images.unsplash.com/photo-1611224923853-80b023f02d71?w=600&q=80",
+      "A modern news website with real-time updates and a clean design.",
+    image: "/news-site.png",
     category: "Fullstack",
-    stack: ["React", "Node.js", "PostgreSQL", "Socket.io"],
-    live: "#",
-    github: "#",
+    stack: ["React", "TypeScript", "Django", "Tailwind", "PostgreSQL"],
+    live: "https://frontend-news-app-eight.vercel.app/login",
+    github: "https://github.com/shuhratyuldashev/frontend-news-app",
   },
   {
     id: 3,
-    title: "Developer Portfolio",
+    title: "Finance Tracker",
     description:
-      "Modern animated portfolio website with GSAP animations, SEO optimization, and responsive design.",
-    image: "https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?w=600&q=80",
-    category: "Frontend",
-    stack: ["Next.js", "TypeScript", "GSAP", "Tailwind"],
-    live: "#",
-    github: "#",
+      "A modern finance tracking app with real-time updates and a clean design.",
+    image: "/finance-tracker.png",
+    category: "Fullstack",
+    stack: ["React", "TypeScript", "Express", "Tailwind", "MongoDB"],
+    github: "https://github.com/shuhratyuldashev/Finance-Tracker-Front",
     featured: true,
   },
   {
     id: 4,
-    title: "REST API Service",
+    title: "Landing Nike App",
     description:
-      "RESTful API with JWT authentication, role-based access control, rate limiting, and full documentation.",
-    image: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=600&q=80",
-    category: "Backend",
-    stack: ["Node.js", "Express", "PostgreSQL", "JWT"],
-    github: "#",
+      "A modern landing page for a Nike-inspired app with a clean design.",
+    image: "/nike-landing.png",
+    category: "Frontend",
+    stack: ["React", "TypeScript", "Tailwind", "GSAP"],
+    live: "https://landing-nike-gsap.vercel.app/",
+    github: "https://github.com/shuhratyuldashev/landing-nike-gsap",
   },
   {
     id: 5,
-    title: "SaaS Dashboard UI",
+    title: "Notes App",
     description:
-      "Clean analytics dashboard design with charts, data tables, and a full component design system in Figma.",
-    image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&q=80",
-    category: "Design",
-    stack: ["Figma", "Design System", "Prototyping"],
-    live: "#",
-  },
-  {
-    id: 6,
-    title: "Weather App",
-    description:
-      "Real-time weather app with location detection, 7-day forecast, beautiful UI animations, and dark mode.",
-    image: "https://images.unsplash.com/photo-1504608524841-42584120d693?w=600&q=80",
-    category: "Frontend",
-    stack: ["React", "TypeScript", "OpenWeather API", "Tailwind"],
-    live: "#",
-    github: "#",
-  },
+      "A modern notes app with real-time updates and a clean design.",
+    image: "/notes-app.png",
+    category: "Fullstack",
+    stack: ["Next.js", "TypeScript", "Supabase", "Tailwind"],
+    live: "https://notes-app-nine-fawn.vercel.app/",
+    github: "https://github.com/shuhratyuldashev/notes-app",
+  }
 ];
 
 const CATEGORIES: ProjectCategory[] = [
-  "All", "Frontend", "Backend", "Fullstack", "Design",
+  "All", "Frontend", "Fullstack",
 ];
 
 export default function Projects() {
@@ -198,7 +187,6 @@ export default function Projects() {
           ))}
         </div>
 
-        {/* Grid */}
         <div
           className="projects-grid grid sm:grid-cols-2 lg:grid-cols-3 gap-5"
           role="tabpanel"

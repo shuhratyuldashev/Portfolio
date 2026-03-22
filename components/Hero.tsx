@@ -8,7 +8,6 @@ const ROLES = [
   "Frontend Developer",
   "Backend Developer",
   "Fullstack Developer",
-  "UI / UX Designer",
 ];
 
 const STATS = [
@@ -23,7 +22,6 @@ export default function Hero() {
   
   const [roleIndex, setRoleIndex] = useState(0);
 
-  // 1. Use useLayoutEffect for GSAP to prevent "Flash of Unstyled Content"
   useLayoutEffect(() => {
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
@@ -97,13 +95,12 @@ export default function Hero() {
             I’m Shukhrat, a <br />
             <span className="text-blue-500 relative inline-block min-w-[300px]">
               <span ref={roleRef} className="inline-block">{ROLES[roleIndex]}</span>
-              {/* SEO Shadow: Hidden from users, visible to bots */}
               <span className="sr-only">{ROLES.join(", ")}</span>
             </span>
           </h1>
 
           <p className="animate-in text-gray-500 dark:text-gray-400 text-lg md:text-xl leading-relaxed max-w-2xl mb-10">
-            Building performant web applications with **Next.js** and **GSAP**. 
+            Building performant web applications. 
             Specializing in creating seamless user experiences and clean, scalable code.
           </p>
 

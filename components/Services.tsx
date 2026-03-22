@@ -12,24 +12,18 @@ const SERVICES = [
     title: "Frontend Development",
     description: "Building fast, responsive, and interactive user interfaces using React and Next.js. Focused on Core Web Vitals.",
     icon: Layout,
-    keywords: ["React", "Next.js", "Tailwind", "GSAP"]
+    keywords: ["React", "Next.js", "Vue", "Nuxt", "Tailwind"]
   },
   {
     title: "Backend & APIs",
     description: "Designing scalable server-side logic and robust APIs with Node.js. Expert in database management.",
     icon: Server,
-    keywords: ["Node.js", "PostgreSQL", "Supabase", "Prisma"]
+    keywords: ["Node.js", "PostgreSQL", "Supabase", "MongoDB", "Prisma", "TypeORM", "Django", "DRF"]
   },{
     title: "Full-Stack Development",
     description: "Building complete web applications from frontend to backend, ensuring seamless integration and optimal performance.",
     icon: Layers,
     keywords: ["React", "Next.js", "Node.js", "PostgreSQL", "Supabase", "Prisma"]
-  },
-  {
-    title: "UI/UX Design",
-    description: "Creating modern, user-centric designs in Figma and bringing them to life with pixel-perfect code.",
-    icon: Palette,
-    keywords: ["Figma", "Prototyping", "Design Systems"]
   }
 ];
 
@@ -37,7 +31,6 @@ export default function Services() {
   const scope = useRef<HTMLElement>(null);
 
   useLayoutEffect(() => {
-    // This context ensures all animations are cleaned up on unmount
     const ctx = gsap.context(() => {
       
       // 1. Set initial state explicitly to avoid "stuck at 0 opacity"
@@ -84,7 +77,7 @@ export default function Services() {
           <h3 className="text-4xl font-black dark:text-white text-slate-900">Services I Provide</h3>
         </header>
 
-        <div className="services-grid grid md:grid-cols-4 gap-6">
+        <div className="services-grid grid md:grid-cols-3 gap-6">
           {SERVICES.map((service, idx) => (
             <article 
               key={idx} 
@@ -94,7 +87,7 @@ export default function Services() {
                 <service.icon className="w-6 h-6 text-blue-500 group-hover:text-white" />
               </div>
 
-              <h4 className="text-xl font-bold mb-3 dark:text-white text-slate-900">{service.title}</h4>
+              <h4 className="text-lg font-bold mb-3 dark:text-white text-slate-900">{service.title}</h4>
               <p className="text-gray-500 dark:text-gray-400 text-sm leading-relaxed mb-6">
                 {service.description}
               </p>
