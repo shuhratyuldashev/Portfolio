@@ -26,19 +26,19 @@ const SOCIAL_LINKS = [
   {
     icon: Linkedin,
     label: "LinkedIn",
-    href: "https://linkedin.com/in/shuhratyuldashev",
+    href: "https://www.linkedin.com/in/shuhrat-yuldoshev-2b1198302/",
     color: "hover:text-blue-400",
   },
   {
     icon: Send,
     label: "Telegram",
-    href: "https://t.me/shuhratyuldashev",
+    href: "https://t.me/YSH2009UZ",
     color: "hover:text-blue-400",
   },
   {
     icon: ExternalLink,
     label: "HH.uz",
-    href: "https://hh.uz",
+    href: "https://tashkent.hh.uz/resume/905814e4ff0d0da5350039ed1f465634386164",
     color: "hover:text-red-400",
   },
 ];
@@ -72,12 +72,10 @@ export default function Footer() {
 
   return (
     <footer ref={footerRef} className="relative border-t bg-white dark:bg-black border-slate-200 dark:border-white/[0.06]">
-      {/* Top divider glow */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-48 h-px bg-gradient-to-r from-transparent via-blue-500/50 to-transparent" />
 
       <div className="container-custom py-12 footer-content">
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 mb-10">
-          {/* Brand */}
           <div className="lg:col-span-2">
             <div className="flex items-center gap-2.5 mb-4">
               <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-blue-500 to-blue-600 flex items-center justify-center">
@@ -92,7 +90,6 @@ export default function Footer() {
               Fullstack developer building modern, performant, and beautiful web
               applications. Open for new opportunities.
             </p>
-            {/* Social links */}
             <div className="flex items-center gap-3" aria-label="Social media links">
               {SOCIAL_LINKS.map((social) => (
                 <a
@@ -109,7 +106,6 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Navigation */}
           <nav aria-label="Footer navigation">
             <h3 className="text-xs font-bold text-gray-500 dark:text-gray-400 tracking-widest uppercase mb-4">
               Navigation
@@ -128,7 +124,6 @@ export default function Footer() {
             </ul>
           </nav>
 
-          {/* Contact */}
           <div>
             <h3 className="text-xs font-bold text-gray-500 dark:text-gray-400 tracking-widest uppercase mb-4">
               Contact
@@ -136,18 +131,18 @@ export default function Footer() {
             <ul className="space-y-2.5" role="list">
               <li>
                 <a
-                  href="mailto:shuhrat@example.com"
+                  href="mailto:shuhratyuldoshev03@gmail.com"
                   className="text-sm text-gray-500 dark:text-gray-400 hover:text-blue-400 transition-colors duration-200 block"
                 >
-                  shuhrat@example.com
+                  shuhratyuldoshev03@gmail.com
                 </a>
               </li>
               <li>
                 <a
-                  href="tel:+998901234567"
+                  href="tel:+998908212874"
                   className="text-sm text-gray-500 dark:text-gray-400 hover:text-blue-400 transition-colors duration-200 block"
                 >
-                  +998 90 123 45 67
+                  +998 90 821 28 74
                 </a>
               </li>
               <li className="text-sm text-gray-500 dark:text-gray-400">Tashkent, Uzbekistan</li>
@@ -164,7 +159,6 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Bottom bar */}
         <div className="border-t border-slate-200 dark:border-white/[0.05] pt-6 flex flex-col sm:flex-row items-center justify-between gap-3">
           <p className="text-gray-500 dark:text-gray-600 text-xs">
             © 2026 Shuhrat Yuldashev. All rights reserved.
